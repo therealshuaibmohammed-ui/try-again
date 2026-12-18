@@ -1,0 +1,22 @@
+{
+  "name": "credit-metering-lab",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "seed": "node --env-file-if-exists=.env.local scripts/seed.mjs",
+    "replay": "node --env-file-if-exists=.env.local scripts/replay.mjs",
+    "import-fixture": "node --env-file-if-exists=.env.local scripts/import-fixture.mjs"
+  },
+  "dependencies": {
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "postgres": "^3.4.7"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
