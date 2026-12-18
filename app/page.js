@@ -1,0 +1,7 @@
+'use client';
+import {useState} from 'react';
+export default function Page() {
+ const [token,setToken]=useState(''),[data,setData]=useState(null),[error,setError]=useState('');
+ async function refresh(){try{const r=await fetch('/api/balances',{headers:{Authorization:'Bearer '+token},cache:'no-store'});if(!r.ok)throw Error('Request failed: '+r.status);setData(await r.json());setError('')}catch(e){setError(e.message)}}
+ return <main><header><span className="mark">CM</span><div><h1>Credit Meter</h1><p>Operator console · Account balances</p></div></header><section><label>Demo access token<input type="password" value={token} onChange={e=>setToken(e.target.value)} placeholder="Enter token"/></label><button onClick={refresh}>Refresh balances</button>{error&&<p className="bad">{error}</p>}</section>{data&&<><div className="summary"><article><small>Accounts</small><strong>{data.accounts.length}</strong></article><article><small>Negative balances</small><strong>{data.accounts.filter(a=>a.balance<0).length}</strong></article><article><small>Credits remaining</small><strong>{data.accounts.reduce((n,a)=>n+a.balance,0)}</strong></article></div><p className="timestamp">Snapshot: {new Date(data.asOf).toLocaleString()}</p><table><thead><tr><th>Account</th><th>Credits</th><th>Status</th></tr></thead><tbody>{data.accounts.map(a=><tr key={a.id}><td>{a.id}</td><td>{a.balance}</td><td className={a.balance<0?'bad':''}>{a.balance<0?'Negative':'OK'}</td></tr>)}</tbody></table></>}</main>
+}
